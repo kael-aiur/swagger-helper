@@ -9,7 +9,7 @@ type RouteParams = {
 
 // PUT handler for updating an existing path
 export async function PUT(request: Request, { params }: RouteParams) {
-  const { pathId } = params;
+  const { pathId } = await params;
   let body;
   try {
     body = await request.json();
@@ -53,7 +53,7 @@ export async function PUT(request: Request, { params }: RouteParams) {
 
 // DELETE handler for deleting a path
 export async function DELETE(request: Request, { params }: RouteParams) {
-    const { pathId } = params;
+    const { pathId } = await params;
 
     const { error, count } = await supabase
         .from('swagger_paths')

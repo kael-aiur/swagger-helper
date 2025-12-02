@@ -82,6 +82,58 @@ A RESTful API is implemented using Next.js API Routes to handle all data operati
 -   `DELETE /api/definitions/[definitionId]`: Delete a specific definition.
 -   `GET /api/swagger/[projectId]`: Dynamically generate the full OpenAPI JSON document.
 
+## MCP (Model Context Protocol) Service
+
+Swagger Helper includes an MCP service to allow external applications to manage Swagger projects programmatically.
+
+### Available MCP Endpoints
+
+The MCP service provides the following endpoints:
+
+#### Execute Endpoint
+- `/mcp/execute` (POST) - Execute specific tools
+
+#### Standard MCP Endpoint
+- `/mcp/list-tools` (GET) - List all available tools with their schemas
+- Alternatively, you can call the `list-tools` tool via POST to `/mcp/execute` which returns an array of available tool names.
+
+### Available MCP Tools
+
+The MCP service provides the following tools for managing Swagger projects:
+
+- `createSwaggerProject` - Create a new Swagger project
+- `getSwaggerProject` - Retrieve a specific project by ID
+- `updateSwaggerProject` - Update project details
+- `deleteSwaggerProject` - Delete a project and its associated data
+- `listSwaggerProjects` - List all projects with optional pagination
+- `createSwaggerPath` - Add a new API path to a project
+- `getSwaggerPath` - Retrieve a specific path by ID
+- `updateSwaggerPath` - Update path details
+- `deleteSwaggerPath` - Delete a path from a project
+- `createSwaggerDefinition` - Add a new schema definition
+- `getSwaggerDefinition` - Retrieve a specific definition by ID
+- `updateSwaggerDefinition` - Update definition details
+- `deleteSwaggerDefinition` - Delete a definition from a project
+- `generateOpenApiDocument` - Generate complete OpenAPI JSON document
+
+### Using the MCP Service in an MCP Client
+
+To use the MCP service in an MCP client, configure your client to connect to the `/mcp/execute` endpoint. The service accepts POST requests with a JSON body containing the tool name and parameters:
+
+```json
+{
+  "name": "createSwaggerProject",
+  "parameters": {
+    "name": "My API",
+    "description": "Documentation for my API"
+  }
+}
+```
+
+Alternative field names for the tool name are also supported: `toolName`, `tool_name`, `functionName`, `function_name`.
+
+The endpoint will return the result of the operation or an error message. For complete documentation of all tools and their parameters, refer to the `app/mcp/README.md` file.
+
 ## Getting Started
 
 To run this project locally, follow these steps:

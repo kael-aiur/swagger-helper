@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import CreateProjectModal from './CreateProjectModal';
+import TokenManager from './TokenManager';
 
 // Re-using the Project type definition
 type Project = {
@@ -47,25 +48,32 @@ export default function ProjectClientPage({ initialProjects }: ProjectClientPage
                     {project.description || 'No description provided.'}
                   </p>
                   <div className="flex items-center gap-4 mt-2 text-xs text-zinc-500 dark:text-zinc-500">
-                    <span>
-                      OpenAPI: <span className="font-mono bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded">{project.openapi_version}</span>
-                    </span>
-                    <span>
-                      Created: {new Date(project.created_at).toLocaleDateString()}
-                    </span>
-                  </div>
+                        <span>
+                          OpenAPI: <span className="font-mono bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded">{project.openapi_version}</span>
+                        </span>
+                        <span>
+                          Created: {new Date(project.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </li>
+                  </Link>
+                ))
+              ) : (
+                <li className="p-6 text-center text-zinc-500 dark:text-zinc-400">
+                  No projects found. Get started by creating a new one.
                 </li>
-              </Link>
-            ))
-          ) : (
-            <li className="p-6 text-center text-zinc-500 dark:text-zinc-400">
-              No projects found. Get started by creating a new one.
-            </li>
-          )}
-        </ul>
-      </div>
+              )}
+            </ul>
+          </div>
 
       <CreateProjectModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+
+      <div className="mt-16">
+        <h2 className="text-2xl font-semibold text-black dark:text-zinc-50 mb-8">
+          API Access Tokens
+        </h2>
+        <TokenManager />
+      </div>
     </>
   );
 }

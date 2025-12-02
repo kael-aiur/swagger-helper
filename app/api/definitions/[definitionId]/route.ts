@@ -9,7 +9,7 @@ type RouteParams = {
 
 // PUT handler for updating an existing definition
 export async function PUT(request: Request, { params }: RouteParams) {
-  const { definitionId } = params;
+  const { definitionId } = await params;
   let body;
   try {
     body = await request.json();
@@ -54,7 +54,7 @@ export async function PUT(request: Request, { params }: RouteParams) {
 
 // DELETE handler for deleting a definition
 export async function DELETE(request: Request, { params }: RouteParams) {
-    const { definitionId } = params;
+    const { definitionId } = await params;
 
     const { error, count } = await supabase
         .from('swagger_definitions')

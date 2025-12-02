@@ -5,7 +5,7 @@ export async function POST(
   request: Request,
   { params }: { params: { projectId: string } }
 ) {
-  const { projectId } = params;
+  const { projectId } = await params;
   let body;
   try {
     body = await request.json();
